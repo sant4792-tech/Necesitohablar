@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NecesitoHablar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header-container">
+    <h1 class="titulo-texto">Necesito Hablar </h1>
+</header>
+
+   <div class="buscador-container">
+    <input 
+        type="text" 
+        class="buscador-input" 
+        id="buscador-global" 
+        placeholder="Buscar especialista... 🔍"
+        onkeyup="filtrarContactos()"
+    >
+</div>
+
+<div class="dashboard-container">
+    
+   <aside class="sidebar-contactos">
+    <div class="contacto-item" onclick="mostrarChat(1)">Sandra (Psicóloga) 🧠</div>
+    <div class="contacto-item" onclick="mostrarChat(2)">María (Psiquiatra) 💊</div>
+    <div class="contacto-item" onclick="mostrarChat(3)">Santi (Orientador) 🧭</div>
+    <div class="contacto-item" onclick="mostrarChat(4)">Ethan (Terapeuta) 🛋️</div>
+    <div class="contacto-item" onclick="mostrarChat(5)">Raul (Psicofarmacología) 🧪</div>
+    <div class="contacto-item" onclick="mostrarChat(6)">Alejandro (Nutricionista) 🍏</div>
+</aside>
+
+    <main class="chat-area" id="chatWindow">
+    <div class="mensaje-bienvenida">
+        <h3>Selecciona un contacto para hablar 🌷</h3>
+    </div>
+    
+    <div class="conversacion-activa" id="conversacion">
+        </div>
+
+    <div class="input-zona" id="inputArea" style="display: none;"> <input type="text" id="mensajeInput" placeholder="Escribe un mensaje aquí...">
+        <button class="btn-enviar" onclick="enviarMensajeUsuario()">➤</button>
+    </div>
+</main>
+
+</div>
+
+<button class="menu-btn-izq" onclick="toggleMenu()">
+    ☰
+</button>
+
+<nav class="sidebar-menu" id="miSidebar">
+    
+    <div class="sidebar-header">
+        <h2>Menú 🌷</h2>
+        <button class="close-btn" onclick="toggleMenu()">✕</button>
+    </div>
+
+    <div class="sidebar-links">
+       <a href="#" class="big-link" onclick="abrirModal('modal-nosotros')">ℹ️ <span>Más de nosotros</span></a>
+<a href="#" class="big-link" onclick="abrirModal('modal-psicologos')">🧠 <span>Nuestros Psicólogos</span></a>
+<a href="#" class="big-link" onclick="abrirModal('modal-sede')">🏢 <span>Nuestra sede</span></a>
+<a href="#" class="big-link" onclick="abrirModal('modal-comentarios')">💬 <span>Comentarios</span></a>
+    </div>
+
+    <div class="sidebar-footer">
+        <a href="#" class="big-link logout">🚪 Cerrar sesión</a>
+    </div>
+
+</nav>
+
+<div class="overlay-fondo" id="miOverlay" onclick="toggleMenu()"></div>
+
+<div class="modal-overlay" id="modal-nosotros">
+    <div class="modal-content glass-card">
+        <button class="cerrar-modal" onclick="cerrarModales()">✕</button>
+        <h2>Sobre Nosotros 🌷</h2>
+        <p>Somos un equipo dedicado a la salud mental accesible.</p>
+        <p>Creemos que hablar es el primer paso para sanar. Nuestra plataforma conecta pacientes con especialistas en un entorno seguro, anónimo y profesional.</p>
+        <p><strong>Nuestra Misión:</strong> Llevar la salud mental a otro nivel</p>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-psicologos">
+    <div class="modal-content glass-card">
+        <button class="cerrar-modal" onclick="cerrarModales()">✕</button>
+        <h2>El Equipo 🧠</h2>
+        <div class="grid-psicologos">
+            <div class="card-psi"><h3>Santa</h3><p>Psicología Clínica</p></div>
+            <div class="card-psi"><h3>Mikel</h3><p>Psiquiatría</p></div>
+            <div class="card-psi"><h3>Ethan</h3><p>Trauma y Duelo</p></div>
+            <div class="card-psi"><h3>Jorge</h3><p>Farmacología</p></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-sede">
+    <div class="modal-content glass-card">
+        <button class="cerrar-modal" onclick="cerrarModales()">✕</button>
+        <h2>Nuestra Sede 🏢</h2>
+        <p>Aunque operamos principalmente online, nuestra oficina central está en:</p>
+        <div class="mapa-falso">
+            📍 Calle Gran Vía 24, Madrid, España.
+        </div>
+        <p>Horario: Lunes a Viernes de 9:00 a 20:00</p>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-comentarios">
+    <div class="modal-content glass-card">
+        <button class="cerrar-modal" onclick="cerrarModales()">✕</button>
+        <h2>Tu opinión importa 💬</h2>
+        <textarea placeholder="Escribe aquí tu experiencia..." rows="4" style="width:100%; margin:10px 0; border-radius:10px; padding:10px;"></textarea>
+        <button class="btn-enviar" style="width:100%; border-radius:10px;">Enviar Reseña</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+
+</html>
+
